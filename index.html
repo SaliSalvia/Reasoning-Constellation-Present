@@ -638,6 +638,39 @@ input[type=range]:focus-visible{outline:3px solid #ffd98a;outline-offset:4px;bor
   .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 }
 @media (pointer:coarse){.hero .live .rotpad button{width:44px;height:44px}}
+/* cover = title + live explorer */
+html.deck .hero.cover{display:block;min-height:0;padding:22px 0 26px}
+.cover>.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.cover .hh-a{margin-bottom:14px}
+.cover .hh-a .kick{margin-bottom:6px}
+.cover h1{margin:0;font-size:clamp(30px,8.6vw,64px);line-height:1.04}
+.cover .xp-h{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.cover .xp-h .kick{margin:0}
+.cover .xp-h h2{margin:0;font-size:calc(15px*var(--fs));letter-spacing:.02em;color:var(--dim,#aab4cc);font-weight:600}
+.cover .xp-lede{margin:16px 0 0;max-width:72ch}
+.cover .hh-b{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.cover .hh-b .sub{margin-top:0}
+.cover .status{font-size:calc(12px*var(--fs));padding:5px 0;background:transparent;border:0;color:var(--dim);display:inline-flex;align-items:center;gap:8px;margin:12px 0 0}
+.cover .status i{width:6px;height:6px;flex:none}
+@media (max-width:899px){
+  html.deck .hero.cover{padding:12px 0 18px}
+  .cover .hh-a{margin-bottom:10px}
+  .cover .hh-a .kick{font-size:calc(10.5px*var(--fs))}
+  .cover h1{font-size:clamp(28px,8.4vw,40px)}
+  .cover .chips{padding-bottom:8px}
+  .cover .pane.d3 canvas{height:min(calc(100vw - 30px),62svh)}
+}
+@media (min-width:1100px){
+  html.deck .hero.cover{padding:26px 0 30px}
+  .cover>.wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.4fr);grid-template-areas:"a x" "b x";grid-template-rows:auto 1fr;column-gap:40px;align-items:start}
+  .cover .hh-a{grid-area:a;margin-bottom:18px}
+  .cover h1{font-size:clamp(40px,4vw,58px)}
+  .cover .hh-b{grid-area:b;margin:0;padding:18px 0 0}
+  .cover .hh-b .cta{flex-wrap:wrap}
+  .cover .hero-xp{grid-area:x;min-width:0}
+  .cover .xp{grid-template-columns:minmax(0,1fr)}
+  .cover .dk-nextcard{grid-column:1/-1}
+}
 </style></head>
 <body>
 <a class="skip" href="#explorer">Skip to the explorer</a>
@@ -645,31 +678,11 @@ input[type=range]:focus-visible{outline:3px solid #ffd98a;outline-offset:4px;bor
 <header class="top"><div class="wrap"><a class="brand" href="#top" aria-label="Reasoning Constellations, top of page"><img data-img="brand0" alt="" width="30" height="30"><b>Reasoning Constellations</b></a><nav class="nav" aria-label="Sections"><a href="#explorer">Explorer</a><a href="#method">Method</a><a href="#ledger">Ledger</a><a href="#checks">Checks</a><a href="#figures">Figures</a><a href="#limits">Limits</a></nav><button type="button" class="lang" id="lang-btn" aria-label="Switch language to Persian (فارسی)" title="Switch language to Persian (فارسی)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9S14.6 18.3 12 21M12 3C9.4 5.7 8.1 8.7 8.1 12s1.3 6.3 3.9 9"/></svg><span class="ll" lang="fa">فارسی</span></button></div></header>
 <noscript><div class="ns"><h2>JavaScript is needed</h2><p>This companion draws its schematics and tables with JavaScript, and loads nothing from the network. Please enable JavaScript in your browser.</p><p dir="rtl" lang="fa">برای نمایش این همراهِ تعاملی، جاوااسکریپت لازم است. این صفحه هیچ چیزی از شبکه بارگیری نمی‌کند. لطفاً جاوااسکریپت را در مرورگر خود فعال کنید.</p></div></noscript>
 <main>
-<section class="hero" id="top"><div class="wrap">
-<div class="hero-grid"><div>
-<div class="kick">ORIGINAL RESEARCH · RESEARCH THROUGH DESIGN</div>
-<h1>Reasoning <span>Constellations</span></h1>
-<p class="sub">A traceable framework for translating documented capabilities of frontier AI systems into conceptual visual topologies</p>
-<p class="tag">Eight frontier AI systems, translated into conceptual visual topologies from their public documentation. Each encoded element is meant to trace to a graded source or a declared schematic choice; where a link is missing, this page says so.</p>
-<div class="by"><b>Salar Farzaneh</b><span>Independent researcher</span><a href="https://orcid.org/0009-0008-7236-9241" target="_blank" rel="noopener noreferrer">ORCID 0009-0008-7236-9241</a></div>
-
-<div class="cta"><a class="btn pri" href="#explorer">Explore the eight systems</a><a class="btn" href="#ledger">Evidence ledger</a><a class="btn" href="#method">How it works</a></div>
-<div class="status"><i></i><span data-status>Unpublished manuscript; this companion has not been peer reviewed.</span></div>
-</div>
-<figure class="live" style="margin:0"><canvas id="hero-cv" tabindex="0" role="img" aria-label="Live schematic of the DeepSeek-V4-Pro case: a lattice of 384 routed-expert nodes with six lit nodes, drawn in your browser. Drag to rotate it in any direction; the arrow keys also rotate."></canvas>
-<div class="orbit-hint" id="hero-hint" aria-hidden="true"><span class="ic">↻</span><span class="tx"></span></div>
-<figcaption class="cap"><b>Live schematic · DeepSeek-V4-Pro.</b> Scene of Figure 11 (384 routed nodes, 6 lit, 1 shared), drawn by code in your browser; drag to rotate it. Not an AI image, not an activation map.</figcaption></figure>
-</div>
-</div></section>
-<section class="sec" id="overview"><div class="wrap">
-<div class="sec-h"><div class="kick">At a glance</div><h2>Eight systems, eight constellations</h2></div>
-<div class="stats"><div class="stat"><b>8</b><span>systems in a purposive sample</span></div><div class="stat"><b>19</b><span>rows in the evidence ledger</span></div><div class="stat"><b>21</b><span>evidence-grade assignments</span></div><div class="stat"><b>16/16</b><span>caption values traced to the ledger</span></div><div class="stat"><b>11</b><span>figures in the paper</span></div><div class="stat"><b>30 Oct 2026</b><span>evidence cut-off</span></div></div>
-<div class="wall" id="wall"><a class="tile" href="#explorer/gpt6" data-go="gpt6"><span class="ai">AI-generated</span><img data-img="fig03" alt="Concentric translucent spheres around a faceted nucleus; orbiting tool prisms with pictogram glyphs" width="1280" height="720" loading="lazy"><span class="nm">GPT-6 Astra<small>Figure 3 · axes T</small></span></a><a class="tile" href="#explorer/mythos" data-go="mythos"><span class="ai">AI-generated</span><img data-img="fig04" alt="Vertical violet branching structure; small polyhedral nodes; thin return arcs; pale core; gold apex nodes" width="1280" height="720" loading="lazy"><span class="nm">Claude Mythos 5.1 / Fable 5.1<small>Figure 4 · axes V</small></span></a><a class="tile" href="#explorer/gemini" data-go="gemini"><span class="ai">AI-generated</span><img data-img="fig05" alt="Faceted polyhedron crossed by four stream types (cobalt threads, magenta fragments, gold ribbons, turquoise planes); outer orbital ring" width="1280" height="720" loading="lazy"><span class="nm">Gemini 4 Argon<small>Figure 5 · axes M</small></span></a><a class="tile" href="#explorer/deepseek" data-go="deepseek"><span class="ai">AI-generated</span><img data-img="fig06" alt="Dense field of faceted clusters in several shells; a few bright clusters around a central translucent routing prism" width="1280" height="720" loading="lazy"><span class="nm">DeepSeek-V4-Pro<small>Figure 6 · axes S</small></span></a><a class="tile" href="#explorer/grok" data-go="grok"><span class="ai">AI-generated</span><img data-img="fig07" alt="Interlocking red-orange loops with dark segmented casings; cyan gateway ring at left; three gold octahedra" width="1280" height="720" loading="lazy"><span class="nm">Grok 4.7<small>Figure 7 · axes T, V</small></span></a><a class="tile" href="#explorer/muse" data-go="muse"><span class="ai">AI-generated</span><img data-img="fig08" alt="Central faceted crystal; translucent ribbon; four substructures (teal cluster, green branching form, white polyhedral wireframe, violet node sphere)" width="1280" height="720" loading="lazy"><span class="nm">Muse Wonder Full<small>Figure 8 · axes T</small></span></a><a class="tile" href="#explorer/qwen" data-go="qwen"><span class="ai">AI-generated</span><img data-img="fig09" alt="Golden spiral of nested loops with polyhedral markers; blue-green side branches; cropped by the frame" width="1280" height="720" loading="lazy"><span class="nm">Qwen3.7-Max<small>Figure 9 · axes T</small></span></a><a class="tile" href="#explorer/mistral" data-go="mistral"><span class="ai">AI-generated</span><img data-img="fig10" alt="Large bounded lattice with an orange routing skeleton; open outer frame; three textured input ribbons" width="1280" height="720" loading="lazy"><span class="nm">Mistral Large 4<small>Figure 10 · axes S, M</small></span></a></div>
-<p class="wallnote">The eight renders of the paper (Figures 3–10). All are AI-generated conceptual illustrations, not activation maps. Select one to open it in the explorer.</p>
-</div></section>
-<section class="sec" id="explorer"><div class="wrap">
-<div class="sec-h"><div class="kick">Interactive</div><h2>Explorer</h2>
-<p class="lede">Turn each constellation around and ask, element by element, where it comes from. Each element is linked to a graded ledger row or declared a schematic choice (E5). One gap is flagged: the gateway ring in the Grok 4.7 schematic has no ledger row.</p></div>
+<section class="hero cover" id="top"><div class="wrap">
+<div class="hh-a"><div class="kick">ORIGINAL RESEARCH · RESEARCH THROUGH DESIGN</div>
+<h1>Reasoning <span>Constellations</span></h1></div>
+<div class="hero-xp" id="explorer">
+<div class="xp-h"><div class="kick">Interactive</div><h2>Explorer</h2></div>
 <div class="chips" id="chips" role="tablist" aria-label="Choose a system"></div>
 <div class="xp">
 <div class="stage-wrap" id="stagewrap">
@@ -702,6 +715,21 @@ input[type=range]:focus-visible{outline:3px solid #ffd98a;outline-offset:4px;bor
 <div id="tabpanes"></div>
 </aside>
 </div>
+
+<p class="lede xp-lede">Turn each constellation around and ask, element by element, where it comes from. Each element is linked to a graded ledger row or declared a schematic choice (E5). One gap is flagged: the gateway ring in the Grok 4.7 schematic has no ledger row.</p>
+</div>
+<div class="hh-b"><p class="sub">A traceable framework for translating documented capabilities of frontier AI systems into conceptual visual topologies</p>
+<p class="tag">Eight frontier AI systems, translated into conceptual visual topologies from their public documentation. Each encoded element is meant to trace to a graded source or a declared schematic choice; where a link is missing, this page says so.</p>
+<div class="by"><b>Salar Farzaneh</b><span>Independent researcher</span><a href="https://orcid.org/0009-0008-7236-9241" target="_blank" rel="noopener noreferrer">ORCID 0009-0008-7236-9241</a></div>
+<div class="cta"><a class="btn pri" href="#explorer">Explore the eight systems</a><a class="btn" href="#ledger">Evidence ledger</a><a class="btn" href="#method">How it works</a></div>
+<div class="status"><i></i><span data-status>Unpublished manuscript; this companion has not been peer reviewed.</span></div></div>
+</div></section>
+
+<section class="sec" id="overview"><div class="wrap">
+<div class="sec-h"><div class="kick">At a glance</div><h2>Eight systems, eight constellations</h2></div>
+<div class="stats"><div class="stat"><b>8</b><span>systems in a purposive sample</span></div><div class="stat"><b>19</b><span>rows in the evidence ledger</span></div><div class="stat"><b>21</b><span>evidence-grade assignments</span></div><div class="stat"><b>16/16</b><span>caption values traced to the ledger</span></div><div class="stat"><b>11</b><span>figures in the paper</span></div><div class="stat"><b>30 Oct 2026</b><span>evidence cut-off</span></div></div>
+<div class="wall" id="wall"><a class="tile" href="#explorer/gpt6" data-go="gpt6"><span class="ai">AI-generated</span><img data-img="fig03" alt="Concentric translucent spheres around a faceted nucleus; orbiting tool prisms with pictogram glyphs" width="1280" height="720" loading="lazy"><span class="nm">GPT-6 Astra<small>Figure 3 · axes T</small></span></a><a class="tile" href="#explorer/mythos" data-go="mythos"><span class="ai">AI-generated</span><img data-img="fig04" alt="Vertical violet branching structure; small polyhedral nodes; thin return arcs; pale core; gold apex nodes" width="1280" height="720" loading="lazy"><span class="nm">Claude Mythos 5.1 / Fable 5.1<small>Figure 4 · axes V</small></span></a><a class="tile" href="#explorer/gemini" data-go="gemini"><span class="ai">AI-generated</span><img data-img="fig05" alt="Faceted polyhedron crossed by four stream types (cobalt threads, magenta fragments, gold ribbons, turquoise planes); outer orbital ring" width="1280" height="720" loading="lazy"><span class="nm">Gemini 4 Argon<small>Figure 5 · axes M</small></span></a><a class="tile" href="#explorer/deepseek" data-go="deepseek"><span class="ai">AI-generated</span><img data-img="fig06" alt="Dense field of faceted clusters in several shells; a few bright clusters around a central translucent routing prism" width="1280" height="720" loading="lazy"><span class="nm">DeepSeek-V4-Pro<small>Figure 6 · axes S</small></span></a><a class="tile" href="#explorer/grok" data-go="grok"><span class="ai">AI-generated</span><img data-img="fig07" alt="Interlocking red-orange loops with dark segmented casings; cyan gateway ring at left; three gold octahedra" width="1280" height="720" loading="lazy"><span class="nm">Grok 4.7<small>Figure 7 · axes T, V</small></span></a><a class="tile" href="#explorer/muse" data-go="muse"><span class="ai">AI-generated</span><img data-img="fig08" alt="Central faceted crystal; translucent ribbon; four substructures (teal cluster, green branching form, white polyhedral wireframe, violet node sphere)" width="1280" height="720" loading="lazy"><span class="nm">Muse Wonder Full<small>Figure 8 · axes T</small></span></a><a class="tile" href="#explorer/qwen" data-go="qwen"><span class="ai">AI-generated</span><img data-img="fig09" alt="Golden spiral of nested loops with polyhedral markers; blue-green side branches; cropped by the frame" width="1280" height="720" loading="lazy"><span class="nm">Qwen3.7-Max<small>Figure 9 · axes T</small></span></a><a class="tile" href="#explorer/mistral" data-go="mistral"><span class="ai">AI-generated</span><img data-img="fig10" alt="Large bounded lattice with an orange routing skeleton; open outer frame; three textured input ribbons" width="1280" height="720" loading="lazy"><span class="nm">Mistral Large 4<small>Figure 10 · axes S, M</small></span></a></div>
+<p class="wallnote">The eight renders of the paper (Figures 3–10). All are AI-generated conceptual illustrations, not activation maps. Select one to open it in the explorer.</p>
 </div></section>
 <section class="sec" id="method"><div class="wrap">
 <div class="sec-h"><div class="kick">Method</div><h2>From documented evidence to conceptual topology</h2>
@@ -1822,13 +1850,7 @@ function renderHints() { $$('.orbit-hint .tx').forEach(n => { n.textContent = CO
 renderHints();
 
 /* ===== hero canvas: the Figure 11 scene, slowly turning (still when motion is reduced); drag to take over ===== */
-const hero = new Viewer($('#hero-cv'), { maxPx: 2.8e6, rate: 0.16, onvis: () => showHint('#hero-hint') });
-hero.setScene(sceneFor('deepseek')); hero.view.yaw += 0.35; hero.auto = true; hero.reveal();
-attachOrbit(hero, $('#hero-cv'), {
-  keys: true,
-  onstart: () => { hero.auto = false; clearTimeout(hero.rt); hideHint('#hero-hint'); },
-  onend: () => { clearTimeout(hero.rt); if (!RM) hero.rt = setTimeout(() => { hero.auto = true; hero.kick(); }, HERO_RESUME_MS); }
-});
+const hero = { auto: false, mode: 'normal', kick() { } };
 
 /* ===== explorer ===== */
 const X = { id: null, s: null, sc: null, tab: 'trace', sel: -1, hover: null, grades: new Set(), vmode: 'schem', alt: false, play: 0, cur: -1, custom: false, seed: 1 };
@@ -2270,6 +2292,7 @@ scanStatic(); if (RTL()) { applyStatic(); renderMeta(); renderNote(); }
 buildChips(); buildTabShell(); lgFilters(); lgRender(); renderCtl(); renderLangBtn();
 selectSystem(DATA.start || 'gpt6', { hash: false });
 route(true);
+if (!RM) { V3.auto = true; syncAuto(); V3.kick(); }
 document.documentElement.classList.remove('i18n-wait');
 window.__rc = { X, V3, hero, get DATA() { return DATA; }, selectSystem, setLang, get LANG() { return LANG; }, FA, UNITS, ATTRS, DATA_EN };   /* handle used by the automated tests */
 })();
@@ -2318,7 +2341,7 @@ const ICON = {
 };
 const P = $$('main > section').concat($$('footer.foot'));
 if (!P.length) return;
-const GROUP = { explorer: 'explorer', method: 'method', grades: 'method', quantities: 'method', principles: 'method', ledger: 'ledger', checks: 'checks', audit: 'checks', procedural: 'checks', figures: 'figures', limits: 'limits' };
+const GROUP = { top: 'explorer', explorer: 'explorer', method: 'method', grades: 'method', quantities: 'method', principles: 'method', ledger: 'ledger', checks: 'checks', audit: 'checks', procedural: 'checks', figures: 'figures', limits: 'limits' };
 P.forEach((p, i) => { p.dataset.pg = i; p.setAttribute('tabindex', '-1'); });
 de.classList.add('deck');
 const pad2 = n => String(n).padStart(2, '0');

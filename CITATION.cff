@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this companion or its evidence ledger, please cite it as below. / اگر از این صفحهٔ همراه یا دفتر شواهد آن استفاده می‌کنید، لطفاً به شکل زیر به آن استناد کنید."
+type: software
+title: "Reasoning Constellations: A traceable framework for translating documented capabilities of frontier AI systems into conceptual visual topologies — interactive companion"
+abstract: >-
+  Bilingual (English / Persian) interactive companion to the unpublished
+  research-through-design manuscript Reasoning Constellations (manuscript
+  version 1.4). Eight frontier AI systems are translated into conceptual
+  visual topologies from graded public evidence (E1–E5), with a 19-row dated
+  evidence ledger, an interactive 3D explorer and three-part captions
+  (documented, derived, schematic). Evidence cut-off 30 October 2026. Not peer
+  reviewed. The English text is authoritative; the Persian version was
+  translated with AI assistance.
+authors:
+  - family-names: Farzaneh
+    given-names: Salar
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0008-7236-9241"
+repository-code: "https://github.com/SaliSalvia/Reasoning-Constellation-Present"
+url: "https://salisalvia.github.io/Reasoning-Constellation-Present/"
+license: MIT
+date-released: 2027-01-01
+keywords:
+  - research through design
+  - information visualization
+  - frontier AI systems
+  - evidence ledger
+  - provenance
+  - conceptual visual topology
+  - interactive 3D
+  - bilingual
+  - Persian
